@@ -1,0 +1,20 @@
+{% extends "glossary/base.html" %}
+
+{% block title %}Статистика{% endblock %}
+
+{% block content %}
+    <h1>Статистика</h1>
+    <dl class="stats">
+        <div class="card">
+            <dt>Всего терминов</dt>
+            <dd>{{ count }}</dd>
+        </div>
+        <div class="card">
+            <dt>Среднее число слов в определении</dt>
+            <dd>{{ average_words|floatformat:1 }}</dd>
+        </div>
+    </dl>
+    {% if count == 0 %}
+        <p class="message">Справочник пуст. <a href="{% url 'term_add' %}">Добавьте первый термин</a>.</p>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,152 @@
+:root {
+    --text: #1d2433;
+    --muted: #5a6478;
+    --background: #f5f6f8;
+    --surface: #ffffff;
+    --border: #d5d9e2;
+    --accent: #1f5fbf;
+    --error: #a61b1b;
+    --success: #17663a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+    color: var(--text);
+    background: var(--background);
+}
+
+.container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+}
+
+.site-name {
+    margin: 0 0 6px;
+    font-weight: 700;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+}
+
+a {
+    color: var(--accent);
+}
+
+nav a[aria-current="page"] {
+    font-weight: 700;
+    text-decoration-thickness: 3px;
+}
+
+main {
+    padding-top: 8px;
+    padding-bottom: 40px;
+}
+
+h1 {
+    font-size: 1.6rem;
+    line-height: 1.25;
+}
+
+label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 8px 10px;
+    font: inherit;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--muted);
+    border-radius: 6px;
+}
+
+[aria-invalid="true"] {
+    border: 2px solid var(--error);
+}
+
+button {
+    padding: 8px 18px;
+    font: inherit;
+    color: #ffffff;
+    background: var(--accent);
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.search-row {
+    display: flex;
+    gap: 8px;
+}
+
+.term-form input,
+.term-form textarea {
+    margin-bottom: 16px;
+}
+
+.card {
+    margin-bottom: 12px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+dt {
+    font-weight: 700;
+}
+
+dd {
+    margin: 4px 0 0;
+}
+
+.terms dd {
+    white-space: pre-wrap;
+}
+
+.stats dd {
+    font-size: 2rem;
+}
+
+.message {
+    margin: 16px 0;
+    padding: 10px 14px;
+    background: var(--surface);
+    border-left: 4px solid var(--muted);
+}
+
+.message p,
+.message ul {
+    margin: 4px 0;
+}
+
+.error {
+    color: var(--error);
+    border-left-color: var(--error);
+}
+
+.success {
+    color: var(--success);
+    border-left-color: var(--success);
+}

@@ -1,0 +1,38 @@
+{% extends "glossary/base.html" %}
+
+{% block title %}Термины{% endblock %}
+
+{% block content %}
+    <h1>Термины</h1>
+
+    {% if added %}
+        <p class="message success" role="status">Термин добавлен.</p>
+    {% endif %}
+
+    <form class="search" method="get" action="{% url 'term_list' %}">
+        <label for="q">Поиск по названию</label>
+        <div class="search-row">
+            <input type="search" id="q" name="q" value="{{ query }}">
+            <button type="submit">Найти</button>
+        </div>
+    </form>
+
+    {% if query %}
+        <p><a href="{% url 'term_list' %}">Показать все термины</a></p>
+    {% endif %}
+
+    {% if terms %}
+        <dl class="terms">
+            {% for item in terms %}
+                <div class="card">
+                    <dt>{{ item.term }}</dt>
+                    <dd>{{ item.definition }}</dd>
+                </div>
+            {% endfor %}
+        </dl>
+    {% elif query %}
+        <p class="message">Ничего не найдено</p>
+    {% else %}
+        <p class="message">В справочнике пока нет записей.</p>
+    {% endif %}
+{% endblock %}

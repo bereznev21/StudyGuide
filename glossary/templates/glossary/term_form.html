@@ -1,0 +1,31 @@
+{% extends "glossary/base.html" %}
+
+{% block title %}Добавить термин{% endblock %}
+
+{% block content %}
+    <h1>Добавить термин</h1>
+
+    {% if errors %}
+        <div class="message error" role="alert">
+            <p>Запись не сохранена. Исправьте ошибки:</p>
+            <ul>
+                {% for message in errors.values %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <form class="term-form" method="post" action="{% url 'term_add' %}">
+        {% csrf_token %}
+
+        <label for="term">Термин (до 100 символов)</label>
+        <input type="text" id="term" name="term" value="{{ form_data.term }}"{% if errors.term %} aria-invalid="true"{% endif %}>
+
+        <label for="definition">Определение (до 1000 символов)</label>
+        <textarea id="definition" name="definition" rows="8"{% if errors.definition %} aria-invalid="true"{% endif %}>
+{{ form_data.definition }}</textarea>
+
+        <button type="submit">Сохранить</button>
+    </form>
+{% endblock %}

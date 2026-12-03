@@ -1,0 +1,27 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Справочник{% endblock %} — Астрономия</title>
+    <link rel="stylesheet" href="{% static 'glossary/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <p class="site-name">Астрономия</p>
+            <nav aria-label="Основная навигация">
+                {% with current=request.resolver_match.url_name %}
+                <a href="{% url 'home' %}"{% if current == "home" %} aria-current="page"{% endif %}>Главная</a>
+                <a href="{% url 'term_list' %}"{% if current == "term_list" %} aria-current="page"{% endif %}>Термины</a>
+                <a href="{% url 'term_add' %}"{% if current == "term_add" %} aria-current="page"{% endif %}>Добавить термин</a>
+                <a href="{% url 'stats' %}"{% if current == "stats" %} aria-current="page"{% endif %}>Статистика</a>
+                {% endwith %}
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
