@@ -5,9 +5,13 @@
 {% block content %}
     <h1>Добавить термин</h1>
 
+    {% if topic_added %}
+        <p class="message success" role="status">Тема добавлена. Теперь можно добавить в неё термин.</p>
+    {% endif %}
+
     {% if errors %}
         <div class="message error" role="alert">
-            <p>Запись не сохранена. Исправьте ошибки:</p>
+            <p>Термин не сохранён. Исправьте ошибки:</p>
             <ul>
                 {% for message in errors.values %}
                     <li>{{ message }}</li>
@@ -16,16 +20,30 @@
         </div>
     {% endif %}
 
-    <form class="term-form" method="post" action="{% url 'term_add' %}">
-        {% csrf_token %}
+    {% if topics %}
+        <form class="term-form" method="post" action="{% url 'term_add' %}">
+            {% csrf_token %}
 
-        <label for="term">Термин (до 100 символов)</label>
-        <input type="text" id="term" name="term" value="{{ form_data.term }}"{% if errors.term %} aria-invalid="true"{% endif %}>
+            <label for="term">Термин (до 100 символов)</label>
+            <input type="text" id="term" name="term" value="{{ form_data.term }}"{% if errors.term %} aria-invalid="true"{% endif %}>
 
-        <label for="definition">Определение (до 1000 символов)</label>
-        <textarea id="definition" name="definition" rows="8"{% if errors.definition %} aria-invalid="true"{% endif %}>
+            <label for="definition">Определение (до 1000 символов)</label>
+            <textarea id="definition" name="definition" rows="8"{% if errors.definition %} aria-invalid="true"{% endif %}>
 {{ form_data.definition }}</textarea>
 
-        <button type="submit">Сохранить</button>
-    </form>
+            <label for="topic_id">Тема</label>
+            <select id="topic_id" name="topic_id"{% if errors.topic_id %} aria-invalid="true"{% endif %}>
+                {% if not selected_topic_id %}
+                    <option value="" selected disabled>— выберите тему —</option>
+                {% endif %}
+                {% for topic in topics %}
+                    <option value="{{ topic.id }}"{% if selected_topic_id == topic.id|stringformat:"d" %} selected{% endif %}>{{ topic.name }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Сохранить</button>
+        </form>
+    {% else %}
+        <p class="message">Тем пока нет, а термин нужно отнести к теме. <a href="{% url 'topic_add' %}">Создать тему</a>.</p>
+    {% endif %}
 {% endblock %}

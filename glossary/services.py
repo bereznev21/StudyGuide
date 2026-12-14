@@ -1,5 +1,6 @@
-"""Логика справочника, не зависящая от HTTP: проверка ввода, поиск, статистика."""
+"""Проверка ввода форм. Функции не обращаются к базе данных."""
 
+TOPIC_NAME_MAX_LENGTH = 80
 TERM_MAX_LENGTH = 100
 DEFINITION_MAX_LENGTH = 1000
 
@@ -9,16 +10,8 @@ def clean_text(value):
     return value.replace("\r\n", "\n").replace("\r", "\n").strip()
 
 
-def validate_term(term, definition):
-    """Возвращает очищенные значения и словарь ошибок по полям."""
-    cleaned = {
-        "term": clean_text(term),
-        "definition": clean_text(definition),
-    }
-    rules = (
-        ("term", "Термин", TERM_MAX_LENGTH),
-        ("definition", "Определение", DEFINITION_MAX_LENGTH),
-    )
+def _check_fields(values, rules):
+    cleaned = {field: clean_text(values[field]) for field, _, _ in rules}
     errors = {}
     for field, label, max_length in rules:
         length = len(cleaned[field])
@@ -32,18 +25,28 @@ def validate_term(term, definition):
     return cleaned, errors
 
 
-def search_terms(terms, query):
-    """Ищет подстроку в названии термина без учёта регистра."""
-    needle = query.strip().casefold()
-    if not needle:
-        return terms
-    return [item for item in terms if needle in item["term"].casefold()]
+def validate_topic_name(name):
+    """Возвращает (очищенные значения, словарь ошибок по полям)."""
+    return _check_fields(
+        {"name": name}, (("name", "Название темы", TOPIC_NAME_MAX_LENGTH),)
+    )
 
 
-def calculate_stats(terms):
-    """Число записей и среднее число слов в определении."""
-    count = len(terms)
-    if count == 0:
-        return {"count": 0, "average_words": 0}
-    words = sum(len(item["definition"].split()) for item in terms)
-    return {"count": count, "average_words": round(words / count, 1)}
+def validate_term_fields(term, definition):
+    """Проверяет текстовые поля термина. Возвращает (значения, ошибки)."""
+    return _check_fields(
+        {"term": term, "definition": definition},
+        (
+            ("term", "Термин", TERM_MAX_LENGTH),
+            ("definition", "Определение", DEFINITION_MAX_LENGTH),
+        ),
+    )
+
+
+def parse_topic_id(raw):
+    """Преобразует topic_id в положительное целое. None, если не получилось."""
+    raw = raw.strip()
+    if not (raw.isascii() and raw.isdigit()):
+        return None
+    value = int(raw)
+    return value if value > 0 else None

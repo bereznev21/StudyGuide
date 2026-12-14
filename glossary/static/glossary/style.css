@@ -150,3 +150,24 @@ dd {
     color: var(--success);
     border-left-color: var(--success);
 }
+
+select {
+    display: block;
+    width: 100%;
+    margin-bottom: 16px;
+    padding: 8px 10px;
+    font: inherit;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--muted);
+    border-radius: 6px;
+}
+
+.topic {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.topic-counts li {
+    margin-bottom: 4px;
+}

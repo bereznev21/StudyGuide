@@ -14,6 +14,7 @@
                 {% with current=request.resolver_match.url_name %}
                 <a href="{% url 'home' %}"{% if current == "home" %} aria-current="page"{% endif %}>Главная</a>
                 <a href="{% url 'term_list' %}"{% if current == "term_list" %} aria-current="page"{% endif %}>Термины</a>
+                <a href="{% url 'topic_add' %}"{% if current == "topic_add" %} aria-current="page"{% endif %}>Добавить тему</a>
                 <a href="{% url 'term_add' %}"{% if current == "term_add" %} aria-current="page"{% endif %}>Добавить термин</a>
                 <a href="{% url 'stats' %}"{% if current == "stats" %} aria-current="page"{% endif %}>Статистика</a>
                 {% endwith %}

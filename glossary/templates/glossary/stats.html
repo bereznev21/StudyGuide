@@ -6,15 +6,23 @@
     <h1>Статистика</h1>
     <dl class="stats">
         <div class="card">
-            <dt>Всего терминов</dt>
-            <dd>{{ count }}</dd>
+            <dt>Всего тем</dt>
+            <dd>{{ topic_count }}</dd>
         </div>
         <div class="card">
-            <dt>Среднее число слов в определении</dt>
-            <dd>{{ average_words|floatformat:1 }}</dd>
+            <dt>Всего терминов</dt>
+            <dd>{{ term_count }}</dd>
         </div>
     </dl>
-    {% if count == 0 %}
-        <p class="message">Справочник пуст. <a href="{% url 'term_add' %}">Добавьте первый термин</a>.</p>
+
+    <h2>Термины по темам</h2>
+    {% if topic_rows %}
+        <ul class="topic-counts">
+            {% for row in topic_rows %}
+                <li>{{ row.topic.name }}: <strong>{{ row.term_count }}</strong></li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="message">Тем пока нет. <a href="{% url 'topic_add' %}">Создайте первую тему</a>.</p>
     {% endif %}
 {% endblock %}

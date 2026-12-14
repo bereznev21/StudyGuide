@@ -1,0 +1,27 @@
+{% extends "glossary/base.html" %}
+
+{% block title %}Добавить тему{% endblock %}
+
+{% block content %}
+    <h1>Добавить тему</h1>
+
+    {% if errors %}
+        <div class="message error" role="alert">
+            <p>Тема не сохранена. Исправьте ошибки:</p>
+            <ul>
+                {% for message in errors.values %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <form class="term-form" method="post" action="{% url 'topic_add' %}">
+        {% csrf_token %}
+
+        <label for="name">Название темы (до 80 символов)</label>
+        <input type="text" id="name" name="name" value="{{ form_data.name }}"{% if errors.name %} aria-invalid="true"{% endif %}>
+
+        <button type="submit">Сохранить</button>
+    </form>
+{% endblock %}
